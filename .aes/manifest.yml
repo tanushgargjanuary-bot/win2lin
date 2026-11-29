@@ -1,0 +1,98 @@
+schema_version: "1.0"
+repository:
+  id: "github:tanushgargjanuary-bot/win2lin"
+  profile: advanced
+  status: active
+  default_branch: main
+aes:
+  required_version: "1.0.0"
+  minimum_compatible_version: "1.0.0"
+context:
+  entrypoint:
+    - README.md
+    - AGENTS.md
+    - SECURITY.md
+    - CONTRIBUTING.md
+    - VISION.md
+    - ROADMAP.md
+  architecture:
+    - VISION.md
+    - ROADMAP.md
+    - CONTRIBUTING.md
+  decisions:
+    - VISION.md
+    - ROADMAP.md
+  project_state:
+    - README.md
+    - ROADMAP.md
+execution:
+  workspace_isolation: required
+  concurrent_tasks: 1
+  protected_paths:
+    - scripts/**
+    - Win2Lin.bat
+    - modules/**
+    - rust/**
+    - tests/**
+    - .github/workflows/**
+    - data/**
+    - packaging/**
+    - templates/**
+    - SECURITY.md
+  forbidden_actions:
+    - export_browser_passwords_or_cookies
+    - export_dpapi_or_os_protected_secrets
+    - copy_private_keys_or_tokens
+    - upload_personal_export_bundles
+    - destructive_copy_without_preview_and_confirmation
+    - restore_without_dry_run_and_confirmation
+    - mutate_immutable_or_managed_linux_systems
+    - install_packages_without_owner_approval
+    - enable_telemetry_or_background_network_activity
+    - delete_original_user_data
+    - disclose_personal_paths_or_export_contents
+integration:
+  mode: proposal_only
+  require_ci: true
+  require_independent_review: true
+  require_human_approval:
+    - real_export_or_copy
+    - real_restore
+    - package_installation
+    - system_configuration_write
+    - export_bundle_deletion
+    - network_or_cloud_upload
+    - release
+    - credential_or_secret_access
+rubrics:
+  required:
+    - R01
+    - R02
+    - R03
+    - R04
+    - R05
+    - R06
+    - R07
+    - R08
+    - R09
+    - R10
+    - R11
+    - R12
+    - R13
+    - R14
+    - R15
+    - R16
+    - R17
+    - R18
+    - R19
+    - R20
+    - R21
+    - R22
+    - R23
+    - R24
+    - R25
+    - R26
+    - R27
+    - R28
+    - R29
+    - R30
