@@ -264,3 +264,7 @@ MIT — see [LICENSE](./LICENSE).
 <p align="center">
   <sub>Built for people who want to switch to Linux without losing their mind — or their data.</sub>
 </p>
+
+## Agent work and safety
+
+Before changing Win2Lin, agents must read [`AGENTS.md`](AGENTS.md) and [the AES adoption contract](docs/AES-ADOPTION.md). Never use real user files in tests, never migrate secrets, and never perform a real export or restore without explicit owner approval for the exact operation.
