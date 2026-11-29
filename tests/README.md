@@ -18,12 +18,12 @@ Win2Lin currently uses lightweight, safety-focused validation rather than a larg
 - **PSScriptAnalyzer** for `scripts/*.ps1` (best-effort in CI/local when available).
 
 ### Automated safety tests (Pester)
-- `tests/Win2Lin.Safety.Tests.ps1` — Pester 3.4-compatible (Windows PowerShell 5.1) and Pester 5+.
+- `tests/Win2Lin.Safety.Tests.ps1` and `tests/Verify-Win2LinBundle.Tests.ps1` — Pester 5.9. The CI workflow pins this version; tests use `BeforeAll` and Pester 5 assertion syntax. The application scripts retain their Windows PowerShell 5.1 compatibility.
   - Checksum write/verify, tamper/missing detection (`BAD`/`MISSING` → exit 2)
   - Migration report + recovery kit generation (safety/identity/accessibility sections)
   - Lite exporter inventory + DryRun no-copy
   - Self-copy guard logic, safety-doc presence, lite roots exclude browser profiles
-- Run locally (PowerShell 5.1):
+- Run locally (PowerShell 7 with Pester 5.9):
   ```powershell
   Invoke-Pester .\tests
   ```

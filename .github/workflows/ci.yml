@@ -11,6 +11,14 @@ on:
       - "rust/**"
       - "specs/**"
       - ".coderabbit.yaml"
+      - ".aes/**"
+      - "AGENTS.md"
+      - "docs/**"
+      - "README.md"
+      - "CONTRIBUTING.md"
+      - "SECURITY.md"
+      - "VISION.md"
+      - "ROADMAP.md"
   pull_request:
     paths:
       - ".github/workflows/ci.yml"
@@ -20,6 +28,14 @@ on:
       - "rust/**"
       - "specs/**"
       - ".coderabbit.yaml"
+      - ".aes/**"
+      - "AGENTS.md"
+      - "docs/**"
+      - "README.md"
+      - "CONTRIBUTING.md"
+      - "SECURITY.md"
+      - "VISION.md"
+      - "ROADMAP.md"
   workflow_dispatch:
 
 permissions:
@@ -92,10 +108,8 @@ jobs:
         shell: pwsh
         run: |
           Set-PSRepository -Name PSGallery -InstallationPolicy Trusted -ErrorAction SilentlyContinue
-          if (-not (Get-Module -ListAvailable -Name Pester)) {
-            Install-Module Pester -Scope CurrentUser -Force -SkipPublisherCheck -ErrorAction Stop
-          }
-          Import-Module Pester -ErrorAction Stop
+          Install-Module Pester -RequiredVersion 5.9.0 -Scope CurrentUser -Force -SkipPublisherCheck -ErrorAction Stop
+          Import-Module Pester -RequiredVersion 5.9.0 -Force -ErrorAction Stop
           $result = Invoke-Pester -Path .\tests -PassThru -Output Detailed
           if ($result.FailedCount -gt 0) { exit 1 }
 

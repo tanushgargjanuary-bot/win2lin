@@ -1,7 +1,8 @@
-# Pester tests - compatible with Pester 3.4 (Windows PowerShell 5.1) and Pester 5+.
+# Pester 5 tests. Run with PowerShell 7 and Pester 5.9.
 # Run: Invoke-Pester .\tests
 # Uses temp dirs + fake bundles only. No real user data.
 
+BeforeAll {
 $script:RepoRoot = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
 
 function New-TempDir {
@@ -32,17 +33,19 @@ function Invoke-VerifiedBundle($Mode, $Bundle) {
   return @{ Output = ($out | Out-String); ExitCode = $LASTEXITCODE }
 }
 
+}
+
 Describe 'Verify-Win2LinBundle (checksums)' {
   It 'writes and verifies metadata checksums' {
     $tmp = New-TempDir
     try {
       $b = New-FakeBundle $tmp 'bundle_write_verify'
       $w = Invoke-VerifiedBundle 'Write' $b
-      $w.ExitCode | Should Be 0
-      (Test-Path (Join-Path $b 'checksums.sha256')) | Should Be $true
+      $w.ExitCode | Should -Be 0
+      (Test-Path (Join-Path $b 'checksums.sha256')) | Should -Be $true
       $v = Invoke-VerifiedBundle 'Verify' $b
-      $v.ExitCode | Should Be 0
-      $v.Output | Should Match 'BAD=0'
+      $v.ExitCode | Should -Be 0
+      $v.Output | Should -Match 'BAD=0'
     } finally { Remove-Item $tmp -Recurse -Force -ErrorAction SilentlyContinue }
   }
 
@@ -53,8 +56,8 @@ Describe 'Verify-Win2LinBundle (checksums)' {
       Invoke-VerifiedBundle 'Write' $b | Out-Null
       "tampered" | Set-Content -LiteralPath (Join-Path $b 'inventory.json') -Encoding UTF8
       $v = Invoke-VerifiedBundle 'Verify' $b
-      $v.ExitCode | Should Be 2
-      $v.Output | Should Match 'BAD='
+      $v.ExitCode | Should -Be 2
+      $v.Output | Should -Match 'BAD='
     } finally { Remove-Item $tmp -Recurse -Force -ErrorAction SilentlyContinue }
   }
 
@@ -65,7 +68,7 @@ Describe 'Verify-Win2LinBundle (checksums)' {
       Invoke-VerifiedBundle 'Write' $b | Out-Null
       Remove-Item (Join-Path $b 'inventory.json') -Force
       $v = Invoke-VerifiedBundle 'Verify' $b
-      $v.ExitCode | Should Be 2
+      $v.ExitCode | Should -Be 2
     } finally { Remove-Item $tmp -Recurse -Force -ErrorAction SilentlyContinue }
   }
 }
@@ -77,11 +80,11 @@ Describe 'Migration report generation' {
       $b = New-FakeBundle $tmp 'bundle_report'
       & (Join-Path $script:RepoRoot 'scripts\New-Win2LinReport.ps1') -BundlePath $b | Out-Null
       $rep = Join-Path $b 'migration-report.md'
-      (Test-Path $rep) | Should Be $true
+      (Test-Path $rep) | Should -Be $true
       $raw = [IO.File]::ReadAllText($rep)
-      $raw | Should Match 'Never copied'
-      $raw | Should Match 'Identity'
-      $raw | Should Match 'Accessibility checklist'
+      $raw | Should -Match 'Never copied'
+      $raw | Should -Match 'Identity'
+      $raw | Should -Match 'Accessibility checklist'
     } finally { Remove-Item $tmp -Recurse -Force -ErrorAction SilentlyContinue }
   }
 
@@ -92,7 +95,7 @@ Describe 'Migration report generation' {
       New-Item -ItemType Directory -Path $b -Force | Out-Null
       $threw = $false
       try { & (Join-Path $script:RepoRoot 'scripts\New-Win2LinReport.ps1') -BundlePath $b } catch { $threw = $true }
-      $threw | Should Be $true
+      $threw | Should -Be $true
     } finally { Remove-Item $tmp -Recurse -Force -ErrorAction SilentlyContinue }
   }
 }
@@ -103,7 +106,7 @@ Describe 'Recovery kit generation' {
     try {
       $b = New-FakeBundle $tmp 'bundle_recovery'
       & (Join-Path $script:RepoRoot 'scripts\New-Win2LinRecoveryKit.ps1') -BundlePath $b | Out-Null
-      (Test-Path (Join-Path $b 'recovery-checklist.md')) | Should Be $true
+      (Test-Path (Join-Path $b 'recovery-checklist.md')) | Should -Be $true
     } finally { Remove-Item $tmp -Recurse -Force -ErrorAction SilentlyContinue }
   }
 }
@@ -114,7 +117,7 @@ Describe 'Lite exporter (dry-run only)' {
     try {
       $dest = Join-Path $tmp 'lite_inv'
       & (Join-Path $script:RepoRoot 'scripts\Win2Lin-lite.ps1') -Mode Inventory -Destination $dest | Out-Null
-      (Test-Path (Join-Path $dest 'inventory.json')) | Should Be $true
+      (Test-Path (Join-Path $dest 'inventory.json')) | Should -Be $true
     } finally { Remove-Item $tmp -Recurse -Force -ErrorAction SilentlyContinue }
   }
 
@@ -125,9 +128,9 @@ Describe 'Lite exporter (dry-run only)' {
       & (Join-Path $script:RepoRoot 'scripts\Win2Lin-lite.ps1') -Mode Copy -DryRun -SkipD -Destination $dest | Out-Null
       $payload = Join-Path $dest 'C_DRIVE'
       if (Test-Path $payload) {
-        @(Get-ChildItem $payload -Recurse -File -ErrorAction SilentlyContinue).Count | Should Be 0
+        @(Get-ChildItem $payload -Recurse -File -ErrorAction SilentlyContinue).Count | Should -Be 0
       } else {
-        $true | Should Be $true
+        $true | Should -Be $true
       }
     } finally { Remove-Item $tmp -Recurse -Force -ErrorAction SilentlyContinue }
   }
@@ -142,20 +145,20 @@ Describe 'Self-copy guard logic' {
       $dest = Join-Path $src 'Win2Lin_export'
       $destFull = [IO.Path]::GetFullPath($dest).TrimEnd('\','/')
       $rFull = [IO.Path]::GetFullPath($src).TrimEnd('\','/')
-      ($destFull -eq $rFull -or $destFull.StartsWith($rFull+'\',[StringComparison]::OrdinalIgnoreCase)) | Should Be $true
+      ($destFull -eq $rFull -or $destFull.StartsWith($rFull+'\',[StringComparison]::OrdinalIgnoreCase)) | Should -Be $true
     } finally { Remove-Item $tmp -Recurse -Force -ErrorAction SilentlyContinue }
   }
 }
 
 Describe 'Safety boundaries' {
   It 'required safety docs exist' {
-    (Test-Path (Join-Path $script:RepoRoot 'SECURITY.md')) | Should Be $true
-    (Test-Path (Join-Path $script:RepoRoot 'specs\bundle-format.md')) | Should Be $true
+    (Test-Path (Join-Path $script:RepoRoot 'SECURITY.md')) | Should -Be $true
+    (Test-Path (Join-Path $script:RepoRoot 'specs\bundle-format.md')) | Should -Be $true
   }
 
   It 'lite exporter roots include user folders (no AppData browser profile roots)' {
     $raw = [IO.File]::ReadAllText((Join-Path $script:RepoRoot 'scripts\Win2Lin-lite.ps1'))
-    ($raw -match 'MyDocuments') | Should Be $true
-    ($raw -match 'BraveSoftware.*User Data') | Should Be $false
+    ($raw -match 'MyDocuments') | Should -Be $true
+    ($raw -match 'BraveSoftware.*User Data') | Should -Be $false
   }
 }
