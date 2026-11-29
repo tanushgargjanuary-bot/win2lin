@@ -1,4 +1,8 @@
 # Pester 5.9 smoke tests for Verify-Win2LinBundle.
+BeforeAll {
+  $script:RepoRoot = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
+}
+
 Describe 'Verify bundle (PowerShell tool)' {
   It 'writes + verifies metadata checksums' {
     $tmp = Join-Path ([IO.Path]::GetTempPath()) ('win2lin-verify-' + [Guid]::NewGuid().ToString('N'))
