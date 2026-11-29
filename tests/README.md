@@ -23,7 +23,7 @@ Win2Lin currently uses lightweight, safety-focused validation rather than a larg
   - Migration report + recovery kit generation (safety/identity/accessibility sections)
   - Lite exporter inventory + DryRun no-copy
   - Self-copy guard logic, safety-doc presence, lite roots exclude browser profiles
-- Run locally (PowerShell 5.1):
+- Run locally (PowerShell 7 with Pester 5.9):
   ```powershell
   Invoke-Pester .\tests
   ```
