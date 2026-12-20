@@ -1,6 +1,6 @@
 # Win2Lin — Project State
 
-**Workspace:** `C:\Users\Tanush Garg\Win2Lin` (single project, git repo, branch `main`)  
+**Workspace:** `%USERPROFILE%\Win2Lin` (single project, git repo, branch `main`)  
 **Updated:** 2026-11-09 (local)  
 **Status:** v0.x scripts + broad scaffolding/specs committed locally; **not pushed to GitHub yet**
 
